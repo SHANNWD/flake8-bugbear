@@ -396,3 +396,19 @@ for x in range(3):
     def make_outside():
         inner = lambda x: x
         return inner, x  # B023: 22, "x"
+
+
+# List and starred targets also bind names in comprehensions.
+list_target = [
+    lambda: value  # B023: 12, "value"
+    for [value] in [[1], [2]]
+]
+starred_target = [
+    lambda: rest  # B023: 12, "rest"
+    for (head, *rest) in [(1, 2), (3, 4)]
+]
+nested_target = {
+    lambda: value  # B023: 12, "value"
+    for (head, [value, *_]) in [(1, [2, 3]), (4, [5, 6])]
+}
+bound_default = [lambda value=value: value for [value] in [[1], [2]]]

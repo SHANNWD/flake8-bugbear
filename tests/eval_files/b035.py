@@ -49,3 +49,13 @@ var_from_named_expr_nested = {
     for item in keys
     if (k := item.get("key")) is not None
 }
+
+
+# OK - list unpacking binds a fresh key.
+var_from_list = {key: value for [key, value] in [["a", 1], ["b", 2]]}
+
+# OK - the name under a starred target also varies with the loop.
+var_from_star = {key: head for head, *[key] in [(1, "a"), (2, "b")]}
+
+# bad - assigning to an attribute doesn't rebind its base variable.
+bad_attribute_target = {holder: 1 for holder.key in [1, 2]}  # B035: 24, "holder"
